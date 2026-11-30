@@ -30,4 +30,9 @@ app.include_router(router_web)
 if __name__ == "_main_":
     import uvicorn 
 
-    uvicorn.run("main:app")
+    uvicorn.run(
+        "main:app",
+        host="0.0.0.0",   # делает сервер доступным в локальной сети
+        port=8000,
+        reload=True       # авто-перезагрузка при изменении кода (удобно для разработки)
+    )
