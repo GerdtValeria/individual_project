@@ -11,7 +11,9 @@ from app.api.favorites import router as router_favorites
 from app.api.help import router as router_help
 from app.api.web import router as router_web
 
-app = FastAPI(title="Угол комфорта")
+app = FastAPI(title="Угол комфорта", servers=[
+        {"url": "http://0.0.0.0:8000", "description": "Локальная сеть"}
+    ])
 
 
 app.mount("/static", StaticFiles(directory="app/static"), "static")
